@@ -31,26 +31,30 @@ env.Append(CXXFLAGS=["-std=c++20"])
 # This checkout exists in two layouts, and `shared/` sits at a different
 # relative path in each:
 #
-#   submodule of Fatal-Delivery   Fatal-Delivery/vehicle   -> ../shared
-#   standalone clone              <umbrella>/open-fdv      -> ../Fatal-Delivery/shared
+#   submodule of the game        <game>/vehicle       -> ../shared
+#   standalone clone             <umbrella>/open-fdv  -> ../<game>/shared
 #
-# Probe both so either layout builds. The core is closed-source, so a bare
+# The game repo is Rider-Offline; checkouts made before the rename are still
+# called Fatal-Delivery, so both names are probed.
+#
+# Probe them so either layout builds. The core is closed-source, so a bare
 # clone with neither path cannot build -- fail loudly below instead of globbing
 # zero C files and dying at link time with every symbol undefined.
-core_dirs = ["../shared", "../Fatal-Delivery/shared"]
+core_dirs = ["../shared", "../Rider-Offline/shared", "../Fatal-Delivery/shared"]
 core = next((d for d in core_dirs if os.path.isdir(d)), None)
 if core is None:
     raise UserError(
-        "fd_core not found (looked in %s). open-fdv needs the closed "
-        "Fatal-Delivery checkout that provides shared/." % ", ".join(core_dirs)
+        "fd_core not found (looked in %s). open-fdv needs the game checkout "
+        "(Rider-Offline, or an older Fatal-Delivery clone) that provides "
+        "shared/." % ", ".join(core_dirs)
     )
 
 env.Append(CPPPATH=[core + "/include"])
 
 # The public ABI header (open-fdv-dev SDK). Same two layouts:
 #
-#   submodule of Fatal-Delivery   Fatal-Delivery/vehicle   -> ../../open-fdv-dev
-#   standalone clone              <umbrella>/open-fdv      -> ../open-fdv-dev
+#   submodule of the game        <game>/vehicle       -> ../../open-fdv-dev
+#   standalone clone             <umbrella>/open-fdv  -> ../open-fdv-dev
 #
 # FD_SDK_INCLUDE overrides the probe for CI or an out-of-tree SDK. Making
 # open-fdv-dev a submodule of this repo would collapse this to one path; until

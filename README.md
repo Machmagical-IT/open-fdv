@@ -1,6 +1,7 @@
 # open-fdv
 
-opensource Godot vehicle module that firstly built for Fatal-Delivery
+opensource Godot vehicle module that was first built for Rider Offline
+(formerly Fatal-Delivery)
 
 ## What it is
 
@@ -22,7 +23,8 @@ game's UI should look. Those are the game's job.
 ## Building
 
 See `BUILDING.md`. Two things are not vendored: the closed rules core
-(`Fatal-Delivery/shared`) and the public SDK (`open-fdv-dev`). `SConstruct`
+(`<game>/shared`, where `<game>` is `Rider-Offline` or an older
+`Fatal-Delivery` clone) and the public SDK (`open-fdv-dev`). `SConstruct`
 probes both layouts and names the paths it tried if either is missing.
 
 ## Mods
@@ -54,5 +56,5 @@ Maintainers push to `main` in this repository directly. Everyone else forks and
 opens a pull request against `main`.
 
 The game pins this repository's `main` through a submodule
-(`Fatal-Delivery/vehicle`), so a merge here reaches the game on the next pointer
+(`Rider-Offline/vehicle`), so a merge here reaches the game on the next pointer
 bump — there is no second copy of the module inside the game repository.

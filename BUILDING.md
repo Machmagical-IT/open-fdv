@@ -22,8 +22,11 @@ to sit next to them:
 
 | Dependency | Provides | Submodule layout | Standalone layout |
 |---|---|---|---|
-| closed core (`shared/`) | `fd_core.h`, `fd_*.c` | `Fatal-Delivery/vehicle` → `../shared` | `<umbrella>/open-fdv` → `../Fatal-Delivery/shared` |
-| SDK (`open-fdv-dev`) | `fd_api.h`, the public vehicle ABI | `Fatal-Delivery/vehicle` → `../../open-fdv-dev` | `<umbrella>/open-fdv` → `../open-fdv-dev` |
+| closed core (`shared/`) | `fd_core.h`, `fd_*.c` | `Rider-Offline/vehicle` → `../shared` | `<umbrella>/open-fdv` → `../Rider-Offline/shared` |
+| SDK (`open-fdv-dev`) | `fd_api.h`, the public vehicle ABI | `Rider-Offline/vehicle` → `../../open-fdv-dev` | `<umbrella>/open-fdv` → `../open-fdv-dev` |
+
+Checkouts made before the rename are called `Fatal-Delivery`; `SConstruct`
+probes `../Fatal-Delivery/shared` as well, so both names build.
 
 `SConstruct` probes both paths and stops with a message naming the paths it
 tried if either is missing. Pass `FD_SDK_INCLUDE=/path/to/include` to point the
